@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡YAVOY! · Mototaxi en Paysandú</title>
+<link rel="icon" href="assets/logo-icon.png" type="image/png">
+<!-- Favicon uses the icon mark; header/footer use the wordmark (reads better at small sizes) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================
+   1. VARIABLES
+   ========================================================= */
+:root{
+  --navy-deep:  #140d4c;
+  --navy-mid:   #1a2472;
+  --blue-brand: #2557e6;
+  --blue-bright:#3a7bff;
+  --cyan:       #57b3ee;
+  --cyan-soft:  #a9d8f7;
+  --white:      #ffffff;
+  --paper:      #f2f6fd;
+  --ink:        #0e1240;
+  --mist:       #93a0c9;
+  --line:       rgba(255,255,255,0.14);
+}
+
+/* =========================================================
+   2. RESET & BASE
+   ========================================================= */
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--navy-deep);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  line-height:1.55;
+  letter-spacing:0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+a{ color:inherit; }
+img{ display:block; max-width:100%; }
+.wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+/* =========================================================
+   3. TYPE — "bubble" display face (echoes the logo bevel)
+   No text-stroke (it blurs the letterforms at small sizes).
+   Contrast comes from a crisp, hard-edged navy outline built
+   from stacked 1px shadows, plus generous letter-spacing.
+   lg = hero-scale, md = section titles, sm = card/step headers
+   ========================================================= */
+.bubble{
+  font-family:'Titan One',cursive;
+  color:var(--white);
+  letter-spacing:0.05em;
+}
+.bubble-lg{
+  text-shadow:
+    -1.5px -1.5px 0 var(--navy-deep), 1.5px -1.5px 0 var(--navy-deep),
+    -1.5px  1.5px 0 var(--navy-deep), 1.5px  1.5px 0 var(--navy-deep),
+     0px    2px   0 var(--navy-deep), 4px    5px   0 var(--navy-mid);
+}
+.bubble-md{
+  letter-spacing:0.04em;
+  text-shadow:
+    -1px -1px 0 var(--navy-deep), 1px -1px 0 var(--navy-deep),
+    -1px  1px 0 var(--navy-deep), 1px  1px 0 var(--navy-deep),
+     3px  4px 0 var(--navy-mid);
+}
+.bubble-sm{
+  color:var(--white);
+  letter-spacing:0.03em;
+  text-shadow:
+    -1px -1px 0 var(--navy-deep), 1px -1px 0 var(--navy-deep),
+    -1px  1px 0 var(--navy-deep), 1px  1px 0 var(--navy-deep);
+}
+
+/* =========================================================
+   4. HEADER
+   ========================================================= */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(20,13,76,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 24px; max-width:1080px; margin:0 auto;
+}
+.logo-badge{ display:flex; align-items:center; gap:10px; }
+.logo-badge img{
+  height:26px; width:auto;
+}
+.nav-cta{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--cyan); color:var(--navy-deep);
+  font-family:'Titan One',cursive; font-size:0.85rem;
+  padding:10px 18px; border-radius:999px; text-decoration:none;
+  box-shadow:0 4px 0 #2c86b8;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.nav-cta:hover{ transform:translateY(2px); box-shadow:0 2px 0 #2c86b8; }
+
+/* =========================================================
+   5. LOGO BANNER — full-width strip right under the header
+   ========================================================= */
+.logo-banner{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(87,179,238,0.25), transparent 60%),
+    linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 60%, var(--blue-brand) 100%);
+  padding:36px 24px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+}
+.logo-banner img{
+  margin:0 auto;
+  max-width:360px;
+  width:60%;
+  height:auto;
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(6,8,40,0.45);
+}
+
+/* =========================================================
+   6. HERO
+   ========================================================= */
+.hero{
+  position:relative; overflow:hidden;
+  padding:56px 24px 60px;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(87,179,238,0.25), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(37,87,230,0.35), transparent 50%),
+    var(--navy-deep);
+}
+.hero-inner{ max-width:760px; margin:0 auto; text-align:center; position:relative; z-index:2; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'Space Mono',monospace; font-size:0.78rem; color:var(--cyan-soft);
+  border:1px solid rgba(169,216,247,0.4); border-radius:999px;
+  padding:6px 14px; margin-bottom:22px;
+}
+.eyebrow::before{ content:"●"; font-size:0.6rem; color:var(--cyan); }
+h1.bubble{
+  font-size:clamp(1.9rem, 4.6vw, 2.9rem);
+  line-height:1.25;
+  max-width:18ch;
+  margin:0 auto 20px;
+}
+.hero p.lede{
+  font-size:1.1rem; color:#dbe6ff; max-width:46ch; margin:0 auto 34px;
+}
+.btn-cta{
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--white); color:var(--blue-brand);
+  font-family:'Titan One',cursive;
+  font-size:1.05rem; padding:16px 30px; border-radius:999px; text-decoration:none;
+  box-shadow:0 6px 0 #0e2a8f, 0 14px 30px rgba(6,8,40,0.4);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn-cta:hover{ transform:translateY(3px); box-shadow:0 3px 0 #0e2a8f, 0 10px 22px rgba(6,8,40,0.4); }
+.btn-cta svg{ width:20px; height:20px; }
+
+.stat-row{
+  display:flex; flex-wrap:wrap; gap:14px; margin-top:40px; justify-content:center;
+}
+.stat{
+  display:flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,0.08); border:1px solid var(--line);
+  padding:12px 16px; border-radius:12px; font-size:0.9rem; color:#e7edff;
+}
+.stat svg{ width:18px; height:18px; color:var(--cyan); flex-shrink:0; }
+.stat b{ font-family:'Space Mono',monospace; color:#fff; }
+
+/* =========================================================
+   7. ROUTE / HOW IT WORKS
+   ========================================================= */
+.section-title{ text-align:center; max-width:760px; margin:0 auto 48px; }
+.section-title .kicker{
+  display:block; font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--cyan-soft); margin-bottom:10px;
+}
+.section-title h2.bubble{ font-size:clamp(1.5rem,3.2vw,2.1rem); }
+
+.route-section{ position:relative; padding:80px 24px 40px; background:var(--navy-deep); }
+.route-track{ position:relative; max-width:760px; margin:0 auto; padding-left:44px; }
+.route-track::before{
+  content:""; position:absolute; left:14px; top:6px; bottom:6px; width:2px;
+  background-image:repeating-linear-gradient(to bottom, var(--cyan) 0 10px, transparent 10px 20px);
+}
+.step{ position:relative; padding-bottom:52px; }
+.step:last-child{ padding-bottom:0; }
+.step-marker{
+  position:absolute; left:-44px; top:0;
+  width:30px; height:30px; border-radius:50%;
+  background:var(--navy-deep); border:2px solid var(--cyan);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Space Mono',monospace; font-weight:700; font-size:0.85rem; color:var(--cyan);
+}
+.step h3{ font-size:1.1rem; margin-bottom:8px; }
+.step p{ color:#bcc6ea; font-size:0.98rem; max-width:48ch; }
+
+/* =========================================================
+   8. FEATURES
+   ========================================================= */
+.features{
+  background:var(--paper); color:var(--ink);
+  padding:70px 24px 48px; border-radius:32px 32px 0 0;
+  margin-top:20px;
+}
+.features .section-title h2.bubble-md{
+  color:var(--ink);
+  text-shadow:
+    -1px -1px 0 #fff, 1px -1px 0 #fff,
+    -1px  1px 0 #fff, 1px  1px 0 #fff,
+     3px  4px 0 var(--blue-brand);
+}
+.grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:1000px; margin:0 auto;
+}
+.card{
+  background:#fff; padding:26px 22px; border-radius:16px;
+  border-left:5px solid var(--blue-brand);
+  box-shadow:0 6px 20px rgba(20,13,76,0.08);
+}
+.card .icon{
+  width:42px; height:42px; border-radius:10px; background:rgba(37,87,230,0.1);
+  display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+}
+.card .icon svg{ width:22px; height:22px; color:var(--blue-brand); }
+.card h3{ font-family:'Titan One',cursive; font-size:1rem; margin-bottom:8px; color:var(--ink); }
+.card p{ font-size:0.95rem; color:#4b4f6b; }
+
+/* =========================================================
+   9. METER / PRICE STRIP  (sibling of .features, same paper bg
+      so the seam is invisible — was previously nested)
+   ========================================================= */
+.meter-section{ background:var(--paper); padding:0 24px 80px; }
+.meter{
+  max-width:1000px; margin:0 auto;
+  background:linear-gradient(135deg, var(--navy-deep), var(--blue-brand));
+  border-radius:20px; padding:36px 30px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;
+  box-shadow:0 14px 40px rgba(20,13,76,0.3);
+}
+.meter-readout{ font-family:'Space Mono',monospace; color:var(--cyan-soft); }
+.meter-readout .label{ display:block; font-size:0.78rem; color:#a7b3de; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em; }
+.meter-readout .value{ font-size:2.1rem; font-weight:700; color:#fff; }
+.meter-readout .value span{ font-size:1rem; color:#a7b3de; font-weight:400; }
+.meter p.note{ color:#cfd8f5; font-size:0.9rem; max-width:30ch; }
+
+/* =========================================================
+   10. ZONES
+   ========================================================= */
+.zones{ background:var(--navy-deep); padding:70px 24px; }
+.zone-list{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; max-width:760px; margin:0 auto; }
+.zone-list span{
+  font-family:'Space Mono',monospace; font-size:0.85rem;
+  border:1px solid var(--line); border-radius:999px; padding:9px 16px; color:#e7edff;
+}
+
+/* =========================================================
+   11. FINAL CTA
+   ========================================================= */
+.final-cta{
+  text-align:center; padding:90px 24px;
+  background: radial-gradient(circle at 50% 0%, rgba(87,179,238,0.22), transparent 55%), var(--navy-deep);
+}
+.final-cta h2.bubble{ font-size:clamp(1.7rem,3.8vw,2.4rem); margin-bottom:16px; }
+.final-cta p{ color:#bcc6ea; max-width:40ch; margin:0 auto 32px; }
+
+/* =========================================================
+   12. FOOTER
+   ========================================================= */
+footer{
+  background:#0c0836; padding:34px 24px; text-align:center;
+  font-size:0.85rem; color:var(--mist); border-top:1px solid var(--line);
+}
+footer img{ height:22px; width:auto; margin:0 auto 12px; }
+
+/* =========================================================
+   13. RESPONSIVE
+   ========================================================= */
+@media (max-width:720px){
+  .grid{ grid-template-columns:1fr; }
+  .nav-cta span.full{ display:none; }
+  .meter{ flex-direction:column; align-items:flex-start; }
+  .logo-banner img{ width:80%; }
+}
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo-badge">
+        <img src="LOGOYAVOY (1).png" alt="YAVOY!">
+      </div>
+      <a href="https://wa.me/598XXXXXXXX" class="nav-cta" target="_blank">
+        <span class="full">Pedir viaje</span><span>⚡</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Logo banner: full-width brand strip, first thing after the nav -->
+  <section class="logo-banner">
+    <img src="LOGOYAVOY.png" alt="YAVOY!">
+  </section>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class=>SERVICIO DE TRANSPORTE URBANO EN PAYSANDÚ</span>
+      <h1 class="bubble bubble-lg">Tu transporte urbano más seguro, económico y rápido de Paysandú.</h1>
+      <p class="lede">Pedís tu mototaxi por WhatsApp y en minutos estamos en la puerta de tu casa. Conductor identificado, casco para vos y tarifa clara antes de salir.</p>
+      <a href="https://wa.me/598XXXXXXXX" class="btn-cta" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 004.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.3-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .9 2.14.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.75-.17 1.43z"/></svg>
+        Pedir mototaxi ahora
+      </a>
+      <div class="stat-row">
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Llegamos en <b>~8 min</b></div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg> Casco para el <b>100%</b> de los viajes</div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Tarifa <b>fija</b>, sin sorpresas</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="route-section">
+    <div class="section-title">
+      <h2 class="bubble bubble-md">Cómo funciona</h2>
+    </div>
+    <div class="route-track">
+      <div class="step">
+        <div class="step-marker">1</div>
+        <h3 class="bubble bubble-sm">Pedís por WhatsApp</h3>
+        <p>Nos contás dónde estás y a dónde vas, así de simple.</p>
+      </div>
+      <div class="step">
+        <div class="step-marker">2</div>
+        <h3 class="bubble bubble-sm">Confirmamos tu viaje</h3>
+        <p>Te decimos el tiempo de espera y la tarifa antes de que salgas a la puerta.</p>
+      </div>
+      <div class="step">
+        <div class="step-marker">3</div>
+        <h3 class="bubble bubble-sm">Llegamos y te llevamos</h3>
+        <p>Conductor identificado, casco reglamentario y directo a destino, sin vueltas.</p>
+      </div>
+       <div class="step">
+        <div class="step-marker">4</div>
+        <h3 class="bubble bubble-sm">Seguí tu viaje en tiempo real</h3>
+        <p>Para mayor seguridad todos los viajes están vigilados por GPS</p> 
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="section-title">
+      <h2 class="bubble bubble-md">Viajar con nosotros es distinto</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Rapidez garantizada</h3>
+        <p>Olvidate del tráfico y de esperar taxi en la esquina. En minutos estás en camino.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg></div>
+        <h3>Viajes seguros</h3>
+        <p>Conductores verificados e identificados, con casco reglamentario para vos en cada viaje.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <h3>Precio justo</h3>
+        <p>Tarifa clara y transparente antes de subirte a la moto. Sin taxímetro que te sorprenda.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="meter-section">
+    <div class="meter">
+      <div class="meter-readout">
+        <span class="label">Tarifa estimada</span>
+        <span class="value">desde $ 90
+      </div>
+      <p class="note">El precio final depende del destino. Te lo confirmamos por WhatsApp antes de salir, sin cambios en el camino.</p>
+      <a href="https://wa.me/598XXXXXXXX" class="btn-cta" target="_blank" style="padding:12px 22px; font-size:0.9rem;">Cotizar mi viaje</a>
+    </div>
+  </section>
+
+  <section class="zones">
+    <div class="section-title">
+      <h2 class="bubble bubble-md">Te llevamos por toda la ciudad</h2>
+    </div>
+    <div class="zone-list">
+      <span>Centro</span>
+      <span>Terminal de Ómnibus</span>
+      <span>Costanera</span>
+      <span>Zona Hospitalaria</span>
+      <span>Barrios periféricos</span>
+      <span>Ruta 3 y accesos</span>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2 class="bubble bubble-lg">¿Listo para moverte?</h2>
+    <p>Un mensaje y estamos en camino. Así de simple.</p>
+    <a href="https://wa.me/598XXXXXXXX" class="btn-cta" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 004.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.3-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .9 2.14.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.75-.17 1.43z"/></svg>
+      Pedir mototaxi por WhatsApp
+    </a>
+  </section>
+
+  <footer>
+    <img src="LOGOYAVOY.png" alt="YAVOY!">
+    <p>&copy; 2026 ¡YAVOY! Mototaxi · Paysandú, Uruguay</p>
+  </footer>
+
+</body>
+</html>
